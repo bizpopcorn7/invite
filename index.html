@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비즈팝콘 초대장</title>
+<meta name="description" content="예약·조사·전화까지 대신 해 줘요. 가입하면 티켓 1장!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비즈팝콘">
+<meta property="og:title" content="초대받은 분만 쓰는 AI 비서">
+<meta property="og:description" content="예약·조사·전화까지 대신 해 줘요. 가입하면 티켓 1장!">
+<meta property="og:image" content="https://bizpopcorn7.github.io/invite/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="og.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #111; background: #fff; word-break: keep-all; }
+  main { max-width: 420px; margin: 0 auto; min-height: 100vh; padding: 64px 24px 32px; display: flex; flex-direction: column; }
+  .mark { width: 96px; height: 96px; border-radius: 24px; background: url(og.png) center/250% no-repeat; }
+  h1 { font-size: 28px; line-height: 1.35; margin: 32px 0 10px; }
+  p { font-size: 16px; line-height: 1.55; color: #6B7079; margin: 0; }
+  .code { margin-top: 28px; background: #F4F5F7; border-radius: 16px; padding: 16px 18px; }
+  .code small { display: block; font-size: 13px; color: #8A8F98; }
+  .code b { display: block; font-size: 20px; letter-spacing: 1px; margin-top: 4px; }
+  .spacer { flex: 1; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 16px; padding: 18px; font-size: 17px; font-weight: 700; background: #111; color: #fff; text-align: center; text-decoration: none; }
+  .note { font-size: 13px; color: #8A8F98; text-align: center; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" role="img" aria-label="비즈팝콘"></div>
+  <h1>친구가 비즈팝콘에<br>초대했어요</h1>
+  <p>가입하면 두 분 모두 전체 초기화 티켓을 1장씩 드려요. 티켓을 쓰면 하루 사용량이 처음으로 돌아가요.</p>
+  <div class="code"><small>초대 코드</small><b id="code">-</b></div>
+  <div class="spacer"></div>
+  <a class="btn" id="copy" href="#">초대 코드 복사하기</a>
+  <div class="note">앱은 곧 플레이스토어에서 받을 수 있어요.</div>
+</main>
+<script>
+  var c = new URLSearchParams(location.search).get('c') || (location.pathname.match(/\/i\/([A-Za-z0-9_-]+)/) || [])[1] || '';
+  document.getElementById('code').textContent = c || '-';
+  document.getElementById('copy').onclick = function (e) {
+    e.preventDefault();
+    if (c && navigator.clipboard) navigator.clipboard.writeText(c).then(function () { e.target.textContent = '복사했어요'; });
+  };
+</script>
+</body>
+</html>
